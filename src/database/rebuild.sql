@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS message_attachments, messages, project_updates, project_files, projects, notifications, password_reset_tokens, blog_posts, portfolio_items, contact_messages, inquiries, audit_log, user_activity, checkout_carts, users, session CASCADE;
+DROP TABLE IF EXISTS message_attachments, messages, project_updates, project_files, projects, notifications, password_reset_tokens, blog_posts, portfolio_items, contact_messages, inquiries, partnership_submissions, audit_log, user_activity, checkout_carts, users, session CASCADE;
 
 CREATE TABLE session (
   sid VARCHAR NOT NULL COLLATE "default",
@@ -69,6 +69,23 @@ CREATE TABLE contact_messages (
   message TEXT NOT NULL,
   status VARCHAR(30) NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'read', 'closed')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE partnership_submissions (
+  id BIGSERIAL PRIMARY KEY,
+  full_name VARCHAR(160) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(60) NOT NULL,
+  business_name VARCHAR(200) NOT NULL,
+  business_type VARCHAR(120) NOT NULL,
+  website_status VARCHAR(40) NOT NULL CHECK (website_status IN ('no_existing_website', 'inactive_website', 'planning_replacement')),
+  agreement_name VARCHAR(255) NOT NULL,
+  agreement_mime_type VARCHAR(120) NOT NULL,
+  agreement_size BIGINT NOT NULL,
+  agreement_data BYTEA NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'submitted' CHECK (status IN ('submitted', 'reviewing', 'approved', 'declined')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE projects (
@@ -206,6 +223,8 @@ CREATE INDEX messages_project_id_idx ON messages(project_id);
 CREATE INDEX message_attachments_message_id_idx ON message_attachments(message_id);
 CREATE INDEX notifications_user_id_idx ON notifications(user_id);
 CREATE INDEX checkout_carts_payment_status_idx ON checkout_carts(payment_status);
+CREATE INDEX partnership_submissions_status_idx ON partnership_submissions(status);
+CREATE INDEX partnership_submissions_created_at_idx ON partnership_submissions(created_at DESC);
 
 -- Development/demo administrator. Change this password immediately in production.
 INSERT INTO users (full_name, email, password_hash, role)

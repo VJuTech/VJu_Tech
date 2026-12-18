@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title, pageCss: 'management-list' }) %>
+<section class="page-heading page-shell">
+  <p class="eyebrow">Admin / Partnerships</p>
+  <h1>Signed partnership applications.</h1>
+  <p>Review submitted agreements, move each application through the approval workflow, and download the signed document.</p>
+</section>
+<section class="data-list page-shell">
+  <% if (!partnerships.length) { %><p class="empty-state">No partnership agreements have been submitted.</p><% } %>
+  <% partnerships.forEach((partnership) => { %>
+    <article>
+      <div><strong><%= partnership.business_name %></strong><span><%= partnership.full_name %> · <%= partnership.email %> · <%= partnership.phone %></span></div>
+      <p><%= partnership.business_type %> · <%= partnership.website_status.replaceAll('_', ' ') %></p>
+      <small><%= partnership.status %> · <%= partnership.agreement_name %> · <%= new Date(partnership.created_at).toLocaleDateString() %></small>
+      <div class="status-form">
+        <a class="button button-dark" href="/admin/partnerships/<%= partnership.id %>/document">Download signed agreement <span aria-hidden="true">↓</span></a>
+        <form action="/admin/partnerships/<%= partnership.id %>/status" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label for="partnership-status-<%= partnership.id %>">Update status</label>
+          <select id="partnership-status-<%= partnership.id %>" name="status">
+            <% ['submitted', 'reviewing', 'approved', 'declined'].forEach((status) => { %>
+              <option value="<%= status %>"<%= status === partnership.status ? ' selected' : '' %>><%= status %></option>
+            <% }) %>
+          </select>
+          <button class="button button-dark" type="submit">Save status <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </article>
+  <% }) %>
+</section>
+<%- include('../partials/foot') %>

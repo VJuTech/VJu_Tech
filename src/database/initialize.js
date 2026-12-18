@@ -61,6 +61,29 @@ async function ensureContentImageSchema() {
   `);
 }
 
+async function ensurePartnershipSchema() {
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS partnership_submissions (
+      id BIGSERIAL PRIMARY KEY,
+      full_name VARCHAR(160) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      phone VARCHAR(60) NOT NULL,
+      business_name VARCHAR(200) NOT NULL,
+      business_type VARCHAR(120) NOT NULL,
+      website_status VARCHAR(40) NOT NULL CHECK (website_status IN ('no_existing_website', 'inactive_website', 'planning_replacement')),
+      agreement_name VARCHAR(255) NOT NULL,
+      agreement_mime_type VARCHAR(120) NOT NULL,
+      agreement_size BIGINT NOT NULL,
+      agreement_data BYTEA NOT NULL,
+      status VARCHAR(30) NOT NULL DEFAULT 'submitted' CHECK (status IN ('submitted', 'reviewing', 'approved', 'declined')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS partnership_submissions_status_idx ON partnership_submissions(status);
+    CREATE INDEX IF NOT EXISTS partnership_submissions_created_at_idx ON partnership_submissions(created_at DESC);
+  `);
+}
+
 async function initializeDatabase() {
   const result = await db.query(
     `SELECT table_name
@@ -74,6 +97,7 @@ async function initializeDatabase() {
   if (existingTables.size === requiredTables.length) {
     await ensureCheckoutSchema();
     await ensureContentImageSchema();
+    await ensurePartnershipSchema();
     await ensureAdminAccount();
     return;
   }
@@ -97,6 +121,7 @@ async function initializeDatabase() {
       await ensureAdminAccount();
       await ensureCheckoutSchema();
       await ensureContentImageSchema();
+      await ensurePartnershipSchema();
       console.log('PostgreSQL audit schema initialized.');
       return;
     }
@@ -107,6 +132,7 @@ async function initializeDatabase() {
   await db.query(schema);
   await ensureCheckoutSchema();
   await ensureContentImageSchema();
+  await ensurePartnershipSchema();
   console.log('PostgreSQL schema initialized.');
 }
 

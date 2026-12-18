@@ -2,6 +2,7 @@ const adminModel = require('../models/adminModel');
 const contentModel = require('../models/contentModel');
 const projectModel = require('../models/projectModel');
 const auditModel = require('../models/auditModel');
+const partnershipModel = require('../models/partnershipModel');
 
 function slugify(value) {
   return String(value || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -114,4 +115,47 @@ async function deleteContent(req, res, next) {
 }
 async function messages(req, res, next) { try { return res.render('management/messages', { title: 'Project messages', messages: await adminModel.findMessages() }); } catch (error) { return next(error); } }
 
-module.exports = { overview, inquiries, updateInquiryStatus, projects, newProject, createProject, users, content, newContent, editContent, saveContent, deleteContent, messages };
+async function partnerships(req, res, next) {
+  try {
+    return res.render('management/partnerships', {
+      title: 'Partnership submissions',
+      partnerships: await partnershipModel.findAll()
+    });
+  } catch (error) { return next(error); }
+}
+
+async function downloadPartnershipAgreement(req, res, next) {
+  try {
+    const agreement = await partnershipModel.findAgreement(req.params.id);
+    if (!agreement) return res.status(404).render('management/error', { title: 'Agreement not found', error: null });
+    res.type(agreement.agreement_mime_type || 'application/octet-stream');
+    res.setHeader('Content-Disposition', `attachment; filename="${agreement.agreement_name.replace(/["\r\n]/g, '')}"`);
+    return res.send(agreement.agreement_data);
+  } catch (error) { return next(error); }
+}
+
+async function updatePartnershipStatus(req, res, next) {
+  const allowedStatuses = new Set(['submitted', 'reviewing', 'approved', 'declined']);
+  if (!allowedStatuses.has(req.body.status)) {
+    return res.status(400).render('management/error', { title: 'Invalid partnership status', error: null });
+  }
+  try {
+    const partnership = await partnershipModel.updateStatus(req.params.id, req.body.status);
+    if (!partnership) return res.status(404).render('management/error', { title: 'Partnership not found', error: null });
+    await auditModel.record({
+      actorId: req.user.id,
+      action: 'partnership.status_updated',
+      entityType: 'partnership_submission',
+      entityId: partnership.id,
+      metadata: { status: partnership.status },
+      req
+    });
+    return res.redirect('/admin/partnerships');
+  } catch (error) { return next(error); }
+}
+
+module.exports = {
+  overview, inquiries, updateInquiryStatus, projects, newProject, createProject, users, content,
+  newContent, editContent, saveContent, deleteContent, messages, partnerships,
+  downloadPartnershipAgreement, updatePartnershipStatus
+};

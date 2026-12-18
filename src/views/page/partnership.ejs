@@ -1,0 +1,91 @@
+<%- include('../partials/head', { title, pageCss: 'partnership' }) %>
+<section class="partnership-hero page-shell">
+  <div>
+    <p class="eyebrow">Zero-upfront partnership</p>
+    <h1>We build. You grow. We share the success.</h1>
+    <p>VJU Tech creates a professional website for qualifying businesses with no upfront website-development payment. In return, we receive 50% of net product profit through the website for two years.</p>
+    <div class="hero-points">
+      <span>✓ No upfront development payment</span>
+      <span>✓ Professional website delivery</span>
+      <span>✓ 24-month revenue-sharing term</span>
+    </div>
+  </div>
+  <aside class="partnership-summary" aria-label="Partnership summary">
+    <span>Partnership term</span>
+    <strong>24 months</strong>
+    <div><b>50%</b><small>of net product profit</small></div>
+    <p>Clear monthly reporting and payment terms are defined in the agreement.</p>
+  </aside>
+</section>
+
+<section class="partnership-steps page-shell" aria-labelledby="how-it-works">
+  <div class="section-heading"><p class="eyebrow">How it works</p><h2 id="how-it-works">A simple, transparent process.</h2></div>
+  <div class="step-grid">
+    <article><span>01</span><h3>Download</h3><p>Review the partnership agreement and its revenue-sharing terms.</p></article>
+    <article><span>02</span><h3>Sign</h3><p>Complete the signature, date, and business details in the document.</p></article>
+    <article><span>03</span><h3>Submit</h3><p>Upload your signed agreement and tell us about your business.</p></article>
+  </div>
+</section>
+
+<section class="partnership-workflow page-shell">
+  <article class="agreement-card">
+    <p class="eyebrow">Step 1 / Agreement</p>
+    <h2>Download the partnership agreement.</h2>
+    <p>Read every section carefully. The agreement explains project scope, net-profit calculations, reporting, payment timing, intellectual property, and the two-year term.</p>
+    <a class="button button-dark" href="/partnership/agreement" download>Download agreement <span aria-hidden="true">↓</span></a>
+    <small>Microsoft Word-compatible document · .doc</small>
+  </article>
+
+  <form class="partnership-form" action="/partnership" method="post" enctype="multipart/form-data">
+    <input name="_csrf" type="hidden" value="<%= csrfToken %>">
+    <p class="eyebrow">Step 2 / Submit</p>
+    <h2>Upload your signed agreement.</h2>
+    <% if (partnership && partnership.error) { %><p class="form-message form-error"><%= partnership.error %></p><% } %>
+    <% if (partnership && partnership.success) { %><p class="form-message form-success"><%= partnership.success %></p><% } %>
+    <div class="form-grid">
+      <label for="full-name">Full name<input id="full-name" name="fullName" autocomplete="name" required></label>
+      <label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label for="phone">Phone number<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+      <label for="business-name">Business name<input id="business-name" name="businessName" autocomplete="organization" required></label>
+      <label for="business-type">Business type
+        <select id="business-type" name="businessType" required>
+          <option value="">Select a category</option>
+          <option>Retail / e-commerce</option>
+          <option>Food / hospitality</option>
+          <option>Professional services</option>
+          <option>Health / wellness</option>
+          <option>Education</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label for="website-status">Current website status
+        <select id="website-status" name="websiteStatus" required>
+          <option value="">Select status</option>
+          <option value="no_existing_website">No existing website</option>
+          <option value="inactive_website">Existing website is inactive</option>
+          <option value="planning_replacement">Planning a replacement website</option>
+        </select>
+      </label>
+    </div>
+    <label class="file-field" for="agreement-file">
+      <span>Signed agreement document</span>
+      <input id="agreement-file" name="agreementFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+      <small>PDF, Word, JPG, or PNG · Maximum 10 MB</small>
+    </label>
+    <label class="confirm-box" for="confirm-no-website">
+      <input id="confirm-no-website" name="confirmNoWebsite" type="checkbox" value="on" required>
+      <span>I confirm that my business does not currently have a live website and I have read the partnership agreement.</span>
+    </label>
+    <button class="button button-dark" type="submit">Submit signed agreement <span aria-hidden="true">↗</span></button>
+  </form>
+</section>
+
+<section class="partnership-faq page-shell">
+  <div><p class="eyebrow">Important details</p><h2>Built for a fair, measurable partnership.</h2></div>
+  <div>
+    <article><h3>What does “zero upfront payment” mean?</h3><p>VJU Tech funds the agreed website-development work. The partner does not pay an upfront website-development fee.</p></article>
+    <article><h3>How is profit shared?</h3><p>The agreement defines net profit as sales revenue less direct product costs, refunds, taxes, and payment-processing fees. VJU Tech receives 50% of that net product profit for 24 months from launch.</p></article>
+    <article><h3>How are payments reported?</h3><p>The partner provides monthly sales and profit statements, and VJU Tech’s share is paid according to the reporting schedule in the signed agreement.</p></article>
+  </div>
+</section>
+<%- include('../partials/foot') %>

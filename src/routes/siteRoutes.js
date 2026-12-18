@@ -7,6 +7,7 @@ const portalController = require('../controllers/portalController');
 const adminController = require('../controllers/adminController');
 const reportController = require('../controllers/reportController');
 const cartController = require('../controllers/cartController');
+const partnershipController = require('../controllers/partnershipController');
 const upload = require('../middleware/upload');
 const { verifyCsrf } = require('../middleware/csrf');
 
@@ -21,6 +22,9 @@ router.get('/blog', siteController.renderBlog);
 router.get('/content-image/:type/:id', siteController.renderContentImage);
 router.get('/contact', siteController.renderContact);
 router.post('/contact', contactController.submitContactMessage);
+router.get('/partnership', partnershipController.renderPartnership);
+router.get('/partnership/agreement', partnershipController.downloadAgreement);
+router.post('/partnership', upload.partnershipAgreementUpload, verifyCsrf, partnershipController.submitPartnership);
 router.get('/inquiry', siteController.renderInquiry);
 router.post('/inquiry', contactController.submitInquiry);
 router.post('/cart', cartController.addCart);
@@ -55,6 +59,9 @@ router.post('/admin/content/new/:type', requireAdmin, upload.contentImage.single
 router.post('/admin/content/:type/:id', requireAdmin, upload.contentImage.single('imageFile'), verifyCsrf, adminController.saveContent);
 router.post('/admin/content/:type/:id/delete', requireAdmin, adminController.deleteContent);
 router.get('/admin/messages', requireAdmin, adminController.messages);
+router.get('/admin/partnerships', requireAdmin, adminController.partnerships);
+router.get('/admin/partnerships/:id/document', requireAdmin, adminController.downloadPartnershipAgreement);
+router.post('/admin/partnerships/:id/status', requireAdmin, adminController.updatePartnershipStatus);
 router.get('/admin/reports', requireAdmin, reportController.index);
 
 module.exports = router;

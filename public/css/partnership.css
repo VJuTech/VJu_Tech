@@ -1,0 +1,55 @@
+.partnership-hero { align-items: end; display: grid; gap: clamp(38px, 8vw, 110px); grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); padding-bottom: clamp(70px, 9vw, 120px); padding-top: clamp(70px, 9vw, 120px); }
+.partnership-hero h1 { font-size: clamp(3.3rem, 7vw, 7.2rem); max-width: 900px; }
+.partnership-hero > div > p:last-of-type { color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.18rem); max-width: 760px; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 30px; }
+.hero-points span { color: var(--green-dark); font-size: .78rem; font-weight: 700; }
+.partnership-summary { background: var(--purple-dark); box-shadow: 16px 16px 0 var(--green); color: #fff; padding: 34px; }
+.partnership-summary > span { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+.partnership-summary > strong { display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 400; margin: 10px 0 28px; }
+.partnership-summary div { align-items: baseline; border-bottom: 1px solid rgba(255,255,255,.25); border-top: 1px solid rgba(255,255,255,.25); display: flex; gap: 12px; padding: 22px 0; }
+.partnership-summary b { color: var(--green); font-family: var(--serif); font-size: 4.2rem; font-weight: 400; line-height: 1; }
+.partnership-summary small { color: rgba(255,255,255,.7); max-width: 90px; }
+.partnership-summary p { color: rgba(255,255,255,.72); font-size: .78rem; margin: 24px 0 0; }
+.partnership-steps { border-top: 1px solid var(--line); padding-bottom: 90px; padding-top: 80px; }
+.section-heading { align-items: end; display: flex; justify-content: space-between; }
+.section-heading h2 { max-width: 700px; }
+.step-grid { display: grid; gap: 1px; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
+.step-grid article { background: rgba(255,255,255,.55); border: 1px solid var(--line); padding: 30px; }
+.step-grid article + article { border-left: 0; }
+.step-grid span { color: var(--purple); font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+.step-grid h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 400; margin: 46px 0 12px; }
+.step-grid p { color: var(--muted); font-size: .84rem; margin: 0; }
+.partnership-workflow { display: grid; gap: clamp(40px, 8vw, 110px); grid-template-columns: minmax(280px, .75fr) minmax(0, 1.25fr); padding-bottom: 110px; padding-top: 80px; }
+.agreement-card { align-self: start; background: var(--surface-alt); border: 1px solid var(--line); padding: clamp(28px, 5vw, 54px); position: sticky; top: 112px; }
+.agreement-card h2, .partnership-form h2 { font-size: clamp(2.2rem, 4vw, 4.2rem); }
+.agreement-card p { color: var(--muted); }
+.agreement-card .button { margin-top: 18px; }
+.agreement-card small { display: block; margin-top: 18px; }
+.partnership-form { background: rgba(255,255,255,.62); border: 1px solid var(--line); box-shadow: var(--shadow); padding: clamp(28px, 5vw, 54px); }
+.partnership-form h2 { margin-bottom: 36px; }
+.form-grid { display: grid; gap: 0 24px; grid-template-columns: repeat(2, 1fr); }
+.form-grid label { margin-top: 0; }
+.form-grid input, .form-grid select { margin-top: 7px; }
+.file-field { background: var(--surface-alt); border: 1px dashed var(--purple); margin: 26px 0; padding: 20px; }
+.file-field input { background: transparent; border: 0; box-shadow: none; padding: 12px 0 0; }
+.file-field small { display: block; margin-top: 8px; }
+.confirm-box { align-items: flex-start; display: flex; gap: 12px; line-height: 1.45; margin: 20px 0 28px; }
+.confirm-box input { flex: 0 0 auto; margin: 3px 0 0; width: auto; }
+.form-message { border-left: 3px solid var(--green-dark); padding-left: 12px; }
+.form-error { border-color: #a2493e; }
+.form-success { color: var(--green-dark); }
+.partnership-faq { border-top: 1px solid var(--line); display: grid; gap: clamp(40px, 8vw, 110px); grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr); padding-bottom: 90px; padding-top: 90px; }
+.partnership-faq article { border-top: 1px solid var(--line); padding: 25px 0; }
+.partnership-faq article:first-child { border-top: 0; padding-top: 0; }
+.partnership-faq h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; margin: 0 0 8px; }
+.partnership-faq p { color: var(--muted); margin: 0; }
+@media (max-width: 800px) {
+  .partnership-hero, .partnership-workflow, .partnership-faq { display: block; }
+  .partnership-summary { margin-top: 50px; }
+  .step-grid { grid-template-columns: 1fr; }
+  .step-grid article + article { border-left: 1px solid var(--line); border-top: 0; }
+  .agreement-card { position: static; }
+  .partnership-form { margin-top: 44px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .partnership-faq > div:last-child { margin-top: 44px; }
+}
