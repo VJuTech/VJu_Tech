@@ -6,7 +6,7 @@
   <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
   <title><%= title %> | VJU Tech Limited</title>
 
-  <%# Use the configured site URL for absolute social metadata and keep the company logo as the shared brand image. %>
+  <!-- WhatsApp reads the Open Graph tags below; no separate WhatsApp meta tags are required. -->
   <%
     const socialBaseUrl = (typeof appUrl !== 'undefined' ? appUrl : 'https://vju-tech-3.onrender.com').replace(/\/$/, '');
     const socialImageUrl = `${socialBaseUrl}/images/site/vjutech-logo.png`;
