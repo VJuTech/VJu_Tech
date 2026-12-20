@@ -21,6 +21,7 @@ app.use(compression());
 app.use(generalRateLimit);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.locals.appUrl = env.appUrl;
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/login', authRateLimit);
@@ -36,6 +37,10 @@ app.use(session({
 }));
 app.use(csrfToken);
 app.use(verifyCsrf);
+app.use((req, res, next) => {
+  res.locals.currentUrl = `${env.appUrl.replace(/\/$/, '')}${req.originalUrl}`;
+  return next();
+});
 app.use(loadUser);
 app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: '1d', immutable: false }));
 app.use(siteRoutes);

@@ -5,6 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
   <title><%= title %> | VJU Tech Limited</title>
+
+  <%# Use the configured site URL for absolute social metadata and keep the company logo as the shared brand image. %>
+  <%
+    const socialBaseUrl = (typeof appUrl !== 'undefined' ? appUrl : 'https://vju-tech-3.onrender.com').replace(/\/$/, '');
+    const socialImageUrl = `${socialBaseUrl}/images/site/vjutech-logo.png`;
+    const socialPageUrl = typeof currentUrl !== 'undefined' ? currentUrl : socialBaseUrl;
+  %>
+  <link rel="icon" type="image/png" href="/images/site/vjutech-logo.png">
+  <link rel="apple-touch-icon" href="/images/site/vjutech-logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="VJU Tech Limited">
+  <meta property="og:title" content="<%= title %> | VJU Tech Limited">
+  <meta property="og:description" content="VJU Tech Limited creates professional websites, digital products, and technology solutions that help businesses grow.">
+  <meta property="og:url" content="<%= socialPageUrl %>">
+  <meta property="og:image" content="<%= socialImageUrl %>">
+  <meta property="og:image:secure_url" content="<%= socialImageUrl %>">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="VJU Tech Limited company logo">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= title %> | VJU Tech Limited">
+  <meta name="twitter:description" content="VJU Tech Limited creates professional websites, digital products, and technology solutions that help businesses grow.">
+  <meta name="twitter:image" content="<%= socialImageUrl %>">
+  <meta name="twitter:image:alt" content="VJU Tech Limited company logo">
+
   <link rel="stylesheet" href="/css/base.css?v=20260927-brand">
   <link rel="stylesheet" href="/css/<%= pageCss || 'home' %>.css?v=20260927-brand">
 </head>
